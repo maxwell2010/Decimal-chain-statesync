@@ -6,8 +6,9 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORK_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 if [ -f "$WORK_DIR/config" ]; then
-    . "$WORK_DIR/config"
+  . "$WORK_DIR/config"
 fi
+STATE_SYNC_RPC="${STATE_SYNC_RPC-https://node.decimalchain.com/rpc}"
 
 CONFIG_FILE="/root/.decimal/daemon/config/config.toml"
 DATA_DIR="/root/.decimal/daemon/data"
